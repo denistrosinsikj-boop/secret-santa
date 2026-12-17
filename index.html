@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Таємний Санта</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+/* ===== НАЛАШТУВАННЯ: вставте сюди дані свого проєкту Supabase ===== */
+const SUPABASE_URL = 'https://xjqqbnrmsbqijbxefhab.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_R1SqTkQ3r3xu0OxGRjaLZQ_NpEvZqCA';
+/* =================================================================== */
+</script>
+<style>
+:root{color-scheme:light dark;
+--red:light-dark(#b0122c,#5e0a19);--red2:light-dark(#8e0c22,#3f0610);
+--bg:light-dark(#fbf6ef,#1b0d10);--card:light-dark(#ffffff,#2a1519);--ink:light-dark(#22161a,#f6ece6);
+--mute:light-dark(#6d5a5e,#c4aeb0);--line:light-dark(#eadfd6,#4a2a30);
+--pine:light-dark(#0d5c3d,#5fd19c);--who:light-dark(#b0122c,#ff8a9b);--gold:#f3c44b;--snow:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Rubik,sans-serif;line-height:1.1;margin:0}
+header{background:var(--red);color:var(--snow);position:relative;overflow:hidden}
+.hero{max-width:1240px;margin:0 auto;padding:40px 20px 56px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(34px,6vw,54px);font-weight:800}
+.hero p{font-size:17px;max-width:34em;opacity:.92;margin:14px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px;font-size:15px}
+.chip b{color:var(--gold);font-weight:600}
+.art{width:100%;max-width:380px;justify-self:center}
+.snow{position:absolute;inset:0;pointer-events:none}
+.snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(560px)}}
+@media(prefers-reduced-motion:reduce){.snow i{display:none}}
+main{max-width:1240px;margin:-32px auto 0;padding:0 20px 48px;position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 10px 30px rgba(60,10,20,.10)}
+.card h2{font-size:22px;margin-bottom:6px}
+.sub{color:var(--mute);margin:0 0 16px}
+.target{border:3px solid var(--pine)}
+.tag{display:inline-block;background:var(--pine);color:var(--bg);font-weight:600;font-size:14px;border-radius:999px;padding:4px 12px;margin-bottom:12px}
+.who{font-family:Unbounded,Rubik,sans-serif;font-size:clamp(30px,5vw,44px);font-weight:800;color:var(--who);line-height:1.05;margin:4px 0 18px;overflow-wrap:anywhere}
+.wish{background:var(--bg);border-radius:14px;padding:14px 16px;margin-top:10px}
+.wish h3{font:600 14px Rubik,sans-serif;color:var(--mute);margin-bottom:4px}
+.wish p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px}
+.empty{color:var(--mute);font-style:italic}
+label{display:block;font-weight:500;margin:14px 0 6px}
+input,textarea{width:100%;font:16px Rubik,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:11px 14px}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--red)}
+button{font:600 16px Rubik,sans-serif;min-height:46px;padding:10px 20px;border-radius:12px;border:0;background:var(--red);color:#fff;cursor:pointer}
+button:hover{background:var(--red2)}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button.ghost:hover{border-color:var(--red)}
+button.small{min-height:44px;padding:6px 12px;font-size:14px}
+button:disabled{opacity:.55;cursor:default}
+.tabs{display:flex;gap:6px;background:var(--bg);border-radius:14px;padding:5px;margin-bottom:6px}
+.tabs button{flex:1;background:transparent;color:var(--ink);min-height:44px}
+.tabs button[aria-selected=true]{background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.08);color:var(--who)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+.ok{color:var(--pine);font-weight:500}
+.err{color:#d3243f;font-weight:500}
+.bar{height:14px;border-radius:999px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin:10px 0 6px}
+.bar span{display:block;height:100%;background:var(--pine);border-radius:999px;transition:width .4s}
+ul.people{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+ul.people li{display:flex;gap:8px;align-items:center;justify-content:space-between;background:var(--bg);border-radius:12px;padding:8px 12px;flex-wrap:wrap}
+ul.people .nm{font-weight:500;overflow-wrap:anywhere}
+ul.people .st{font-size:14px;color:var(--mute)}
+ul.people .acts{display:flex;gap:6px;flex-wrap:wrap}
+.stack{display:grid;gap:20px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+.how{max-width:1240px;margin:0 auto;padding:0 20px 40px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+.steps div{border-top:4px solid var(--red);padding-top:12px}
+.steps b{display:block;font-family:Unbounded,Rubik,sans-serif;font-size:17px;margin-bottom:4px}
+.steps p{margin:0;color:var(--mute)}
+footer{max-width:1240px;margin:0 auto;padding:0 20px 32px;color:var(--mute);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a{color:var(--mute)}
+.hidden{display:none!important}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-bottom:48px}.art{max-width:200px;order:-1}main{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
+@media(max-width:480px){.grid2{grid-template-columns:1fr}.card{padding:18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="snow" id="snow"></div>
+  <div class="hero">
+    <div>
+      <h1>Таємний Санта</h1>
+      <p>Запишись, розкажи, що хотів би отримати, — і дізнайся, кому даруєш подарунок ти. Хто дарує тобі — таємниця до самого свята.</p>
+      <div class="meta" id="meta"></div>
+    </div>
+    <svg class="art" viewBox="0 0 300 260" role="img" aria-label="Подарунок під ялинкою">
+      <polygon points="150,8 210,92 186,92 238,160 206,160 262,232 38,232 94,160 62,160 114,92 90,92" fill="#0d5c3d"/>
+      <polygon points="150,8 210,92 186,92 238,160 206,160 262,232 150,232" fill="#0a4a31"/>
+      <path d="M100 120 Q150 140 200 112 M78 190 Q150 214 228 182" stroke="#f3c44b" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <g fill="#f3c44b"><circle cx="120" cy="128" r="7"/><circle cx="182" cy="122" r="7"/><circle cx="104" cy="196" r="7"/><circle cx="200" cy="196" r="7"/><circle cx="152" cy="168" r="7"/></g>
+      <polygon points="150,0 156,14 171,14 159,23 163,37 150,29 137,37 141,23 129,14 144,14" fill="#f3c44b"/>
+      <rect x="168" y="186" width="96" height="70" rx="6" fill="#fff"/>
+      <rect x="160" y="176" width="112" height="22" rx="5" fill="#fff"/>
+      <rect x="208" y="176" width="16" height="80" fill="#b0122c"/>
+      <path d="M216 176 C196 150 176 162 192 176 Z M216 176 C236 150 256 162 240 176 Z" fill="#f3c44b"/>
+      <rect x="40" y="206" width="64" height="50" rx="5" fill="#f3c44b"/>
+      <rect x="66" y="206" width="12" height="50" fill="#fff"/>
+    </svg>
+  </div>
+</header>
+
+<main>
+  <div class="stack">
+    <section class="card" id="loading"><h2>Завантаження…</h2><p class="sub" id="loadMsg">Підключаємось до списку учасників.</p></section>
+
+    <section class="card hidden" id="setupCard">
+      <h2>Сайт ще не налаштований</h2>
+      <p class="sub">Організатору: відкрийте index.html і впишіть на початку файлу адресу та ключ свого проєкту Supabase.</p>
+    </section>
+
+    <!-- вхід / реєстрація -->
+    <section class="card hidden" id="authCard">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tabReg" aria-selected="true">Я новенький</button>
+        <button type="button" role="tab" id="tabLog" aria-selected="false">Я вже записаний</button>
+      </div>
+      <form id="regForm">
+        <p class="sub" style="margin-top:12px">Придумай PIN із 4–8 цифр і запам'ятай його — за ним ти повертатимешся на сайт.</p>
+        <div class="grid2">
+          <div><label for="rName">Як тебе звати</label><input id="rName" maxlength="60" required autocomplete="off" placeholder="Наприклад, Оля"></div>
+          <div><label for="rPin">Придумай PIN</label><input id="rPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" required autocomplete="new-password" placeholder="4–8 цифр"></div>
+        </div>
+        <label for="rWish">Що ти хотів би отримати</label>
+        <textarea id="rWish" maxlength="2000" required placeholder="Книга Террі Пратчетта, теплі шкарпетки з оленями, хороша кава в зернах…"></textarea>
+        <label for="rAvoid">Чого краще не дарувати (необов'язково)</label>
+        <textarea id="rAvoid" maxlength="1000" style="min-height:70px" placeholder="Солодощі з горіхами, свічки, статуетки…"></textarea>
+        <div class="row"><button type="submit" id="rBtn">Зареєструватися</button><span id="rMsg" class="note"></span></div>
+      </form>
+      <form id="logForm" class="hidden">
+        <div class="grid2" style="margin-top:6px">
+          <div><label for="lName">Ім'я</label><input id="lName" maxlength="60" required autocomplete="username"></div>
+          <div><label for="lPin">PIN</label><input id="lPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" required autocomplete="current-password"></div>
+        </div>
+        <div class="row"><button type="submit" id="lBtn">Увійти</button><span id="lMsg" class="note"></span></div>
+        <p class="note">Забув PIN? Напиши організатору — він скине його на новий.</p>
+      </form>
+    </section>
+
+    <!-- кабінет учасника -->
+    <section class="card target hidden" id="targetCard">
+      <span class="tag">Ти даруєш подарунок</span>
+      <div class="who" id="tName"></div>
+      <div class="wish"><h3>Що хоче отримати</h3><p id="tWish"></p></div>
+      <div class="wish"><h3>Чого краще не дарувати</h3><p id="tAvoid"></p></div>
+      <p class="note">Якщо людина допише побажання, вони з'являться тут. Нікому не кажи, хто тобі випав!</p>
+    </section>
+
+    <section class="card hidden" id="waitCard">
+      <h2 id="waitTitle"></h2>
+      <p class="sub" id="waitText"></p>
+      <div class="bar" id="waitBarWrap"><span id="waitBar" style="width:0%"></span></div>
+      <p class="note" id="waitCount"></p>
+    </section>
+
+    <section class="card hidden" id="mineCard">
+      <h2 id="mineTitle">Мої побажання</h2>
+      <p class="sub">Їх бачить лише твій Таємний Санта.</p>
+      <div id="mineView">
+        <div class="wish"><h3>Хочу отримати</h3><p id="mWish"></p></div>
+        <div class="wish"><h3>Не дарувати</h3><p id="mAvoid"></p></div>
+        <div class="row"><button type="button" class="ghost" id="mEdit">Редагувати</button><button type="button" class="ghost" id="logout">Вийти</button></div>
+      </div>
+      <form id="editForm" class="hidden">
+        <label for="eWish">Що ти хотів би отримати</label>
+        <textarea id="eWish" maxlength="2000" required></textarea>
+        <label for="eAvoid">Чого краще не дарувати</label>
+        <textarea id="eAvoid" maxlength="1000" style="min-height:70px"></textarea>
+        <div class="row"><button type="submit" id="eBtn">Зберегти</button><button type="button" class="ghost" id="eCancel">Скасувати</button><span id="eMsg" class="note"></span></div>
+      </form>
+    </section>
+
+    <!-- організатор -->
+    <section class="card hidden" id="adminLogin">
+      <h2>Вхід для організатора</h2>
+      <form id="aForm">
+        <label for="aPass">Пароль організатора</label>
+        <input id="aPass" type="password" required autocomplete="current-password">
+        <div class="row"><button type="submit">Увійти</button><a href="#" id="aBack" style="color:var(--mute)">До сайту</a><span id="aMsg" class="note"></span></div>
+      </form>
+    </section>
+
+    <section class="card hidden" id="adminCard">
+      <h2>Панель організатора</h2>
+      <p class="sub">Коли зареєструється вказана кількість людей, жеребкування пройде автоматично.</p>
+      <form id="cfg">
+        <div class="grid2">
+          <div><label for="cExpected">Скільки нас буде</label><input id="cExpected" type="number" min="2" max="200" inputmode="numeric" placeholder="8"></div>
+          <div><label for="cBudget">Бюджет подарунка</label><input id="cBudget" maxlength="40" placeholder="до 800 грн"></div>
+        </div>
+        <label for="cDate">Коли обмін подарунками</label>
+        <input id="cDate" maxlength="60" placeholder="31 грудня, у Марини вдома">
+        <div class="row"><button type="submit">Зберегти</button><span id="cMsg" class="note"></span></div>
+      </form>
+      <div class="row">
+        <button type="button" class="ghost" id="drawNow">Провести жеребкування зараз</button>
+        <span id="dMsg" class="note"></span>
+      </div>
+      <p class="note">Повторне жеребкування перемішає всі пари — роби це, лише якщо хтось приєднався чи вибув після розподілу.</p>
+      <div class="row"><a href="#" id="aExit" style="color:var(--mute)">Вийти з панелі</a></div>
+    </section>
+  </div>
+
+  <div class="stack">
+    <section class="card hidden" id="peopleCard">
+      <h2>Учасники</h2>
+      <p class="sub" id="peopleSub"></p>
+      <ul class="people" id="people"></ul>
+    </section>
+  </div>
+</main>
+
+<section class="how" id="how">
+  <h2 style="font-size:24px">Як це працює</h2>
+  <div class="steps">
+    <div><b>Реєструєшся</b><p>Ім'я, PIN і побажання. Ніяких акаунтів і паролів від пошти.</p></div>
+    <div><b>Жеребкування</b><p>Щойно запишуться всі, сайт сам випадково розподілить пари: ніхто не дарує собі, кожен отримує рівно один подарунок.</p></div>
+    <div><b>Даруєш</b><p>Бачиш ім'я та побажання своєї людини і готуєш сюрприз до свята.</p></div>
+  </div>
+</section>
+<footer><span>З Новим роком!</span><a href="#admin">Для організатора</a></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const show = (id, on) => $(id).classList.toggle('hidden', !on);
+const ERR = {
+  bad_name:'Вкажи ім\'я (до 60 символів).', bad_pin:'PIN має складатися з 4–8 цифр.',
+  wishes_required:'Напиши хоча б одне побажання.', too_long:'Текст задовгий.',
+  full:'Досягнуто ліміт учасників.', name_taken:'Таке ім\'я вже є. Якщо це ти — натисни «Я вже записаний». Якщо ні — додай першу літеру прізвища.',
+  bad_login:'Невірне ім\'я або PIN.', locked:'Забагато невдалих спроб. Спробуй через 15 хвилин або попроси організатора скинути PIN.',
+  few:'Потрібно щонайменше 2 учасники.', bad_expected:'Кількість учасників: від 2 до 200.',
+  net:'Немає зв\'язку з сервером. Перевір інтернет і спробуй ще раз.'
+};
+const S = { login:null, data:null, info:null, admin:null, adminPass:null };
+const store = { get(){ try{ return JSON.parse(localStorage.getItem('ss_login')||'null'); }catch(e){ return null; } },
+                set(v){ try{ v ? localStorage.setItem('ss_login', JSON.stringify(v)) : localStorage.removeItem('ss_login'); }catch(e){} } };
+
+{ const s=$('snow'); let h=''; for(let i=0;i<40;i++){const z=(2+Math.random()*5).toFixed(1);h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;width:${z}px;height:${z}px;animation-duration:${(6+Math.random()*8).toFixed(1)}s;animation-delay:-${(Math.random()*12).toFixed(1)}s"></i>`;} s.innerHTML=h; }
+
+const configured = !/ВАШ/.test(SUPABASE_URL + SUPABASE_KEY);
+async function rpc(fn, args){
+  const headers = {'Content-Type':'application/json', apikey: SUPABASE_KEY};
+  if(!SUPABASE_KEY.startsWith('sb_')) headers.Authorization = 'Bearer ' + SUPABASE_KEY;
+  let r;
+  try{ r = await fetch(SUPABASE_URL.replace(/\/+$/,'') + '/rest/v1/rpc/' + fn, {method:'POST', headers, body: JSON.stringify(args||{})}); }
+  catch(e){ return {error:'net'}; }
+  if(!r.ok) return {error:'net'};
+  return r.json();
+}
+const msg = (id, text, cls) => { $(id).textContent = text || ''; $(id).className = 'note ' + (cls||''); };
+const txt = (el, v, fb) => { const has = v && String(v).trim(); el.textContent = has ? v : fb; el.classList.toggle('empty', !has); };
+const plural = (n, a, b, c) => { const m=n%10, h=n%100; return m===1&&h!==11?a:(m>=2&&m<=4&&(h<12||h>14)?b:c); };
+
+function renderMeta(info){
+  const m=$('meta'); m.innerHTML=''; if(!info) return;
+  const add=(k,v)=>{ if(v===null||v===undefined||v==='') return; const s=document.createElement('span'); s.className='chip'; s.append(k+' '); const b=document.createElement('b'); b.textContent=v; s.append(b); m.append(s); };
+  add('Бюджет:', info.budget); add('Обмін:', info.date);
+  add('Учасників:', info.count + (info.expected ? ' з ' + info.expected : ''));
+}
+
+function renderPeople(players, drawn, adminMode){
+  show('peopleCard', true);
+  const n=players.length;
+  $('peopleSub').textContent = n ? `${n} ${plural(n,'людина записалась','людини записались','людей записались')}` + (drawn ? ' · пари розподілено' : '') : 'Поки що нікого.';
+  const ul=$('people'); ul.innerHTML='';
+  players.forEach(p=>{
+    const li=document.createElement('li');
+    const l=document.createElement('div');
+    const nm=document.createElement('div'); nm.className='nm'; nm.textContent=p.name + (S.data && !adminMode && p.name===S.data.me.name ? ' (ти)' : ''); l.append(nm);
+    const st=document.createElement('div'); st.className='st';
+    st.textContent=(p.has_wishes?'побажання заповнені':'без побажань') + (drawn ? (p.in_draw?' · у жеребкуванні':' · ще не в парі') : '');
+    l.append(st); li.append(l);
+    if(adminMode){
+      const acts=document.createElement('div'); acts.className='acts';
+      const pinB=document.createElement('button'); pinB.type='button'; pinB.className='ghost small'; pinB.textContent='Новий PIN';
+      pinB.onclick=()=>{
+        if(li.querySelector('form')) return;
+        const f=document.createElement('form'); f.style.cssText='display:flex;gap:6px;width:100%;flex-wrap:wrap';
+        const inp=document.createElement('input'); inp.inputMode='numeric'; inp.maxLength=8; inp.placeholder='Новий PIN, 4–8 цифр'; inp.style.flex='1'; inp.setAttribute('aria-label','Новий PIN для '+p.name);
+        const ok=document.createElement('button'); ok.className='small'; ok.textContent='Зберегти';
+        f.append(inp, ok); li.append(f); inp.focus();
+        f.onsubmit=async e=>{ e.preventDefault(); ok.disabled=true; const r=await rpc('ss_admin_reset_pin',{p_pass:S.adminPass,p_name:p.name,p_new_pin:inp.value.trim()}); ok.disabled=false;
+          if(r.error){ ok.textContent=ERR[r.error]||'Помилка'; return; } f.remove(); msg('dMsg', `PIN для «${p.name}» змінено. Передай його цій людині.`, 'ok'); applyAdmin(r); };
+      };
+      const del=document.createElement('button'); del.type='button'; del.className='ghost small'; del.textContent='Видалити';
+      del.onclick=async()=>{ if(del.dataset.sure!=='1'){ del.dataset.sure='1'; del.textContent='Точно видалити?'; setTimeout(()=>{del.dataset.sure='';del.textContent='Видалити';},4000); return; }
+        del.disabled=true; const r=await rpc('ss_admin_remove',{p_pass:S.adminPass,p_name:p.name}); if(r.error){ del.disabled=false; del.textContent='Помилка'; return; } applyAdmin(r); };
+      acts.append(pinB, del); li.append(acts);
+    }
+    ul.append(li);
+  });
+}
+
+function hideAll(){ for(const id of ['loading','setupCard','authCard','targetCard','waitCard','mineCard','adminLogin','adminCard','peopleCard']) show(id,false); }
+
+function renderUser(){
+  hideAll();
+  const d=S.data, info=d.info, t=d.target;
+  renderMeta(info);
+  show('mineCard', true);
+  $('mineTitle').textContent = 'Мої побажання, ' + d.me.name;
+  txt($('mWish'), d.me.wishes, 'Поки нічого не написано'); txt($('mAvoid'), d.me.avoid, 'Немає обмежень');
+  show('targetCard', !!t);
+  if(t){ $('tName').textContent=t.name; txt($('tWish'), t.wishes, 'Ще не заповнив побажання'); txt($('tAvoid'), t.avoid, 'Немає обмежень'); }
+  show('waitCard', !t);
+  if(!t){
+    const n=info.count, exp=info.expected;
+    if(info.drawn){
+      $('waitTitle').textContent='Жеребкування вже відбулось';
+      $('waitText').textContent='Ти записався після розподілу пар або твоя людина вибула. Напиши організатору — він перезапустить жеребкування.';
+      show('waitBarWrap', false); $('waitCount').textContent='';
+    } else {
+      $('waitTitle').textContent='Ти в грі! Чекаємо на всіх';
+      $('waitText').textContent= exp ? 'Як тільки зареєструються всі, пари розподіляться автоматично, і тут з\'явиться ім\'я людини, якій ти даруєш подарунок.' : 'Організатор ще не вказав, скільки буде учасників. Щойно всі запишуться, тут з\'явиться твоя людина.';
+      show('waitBarWrap', !!exp); $('waitBar').style.width = exp ? Math.min(100, n/exp*100)+'%' : '0%';
+      $('waitCount').textContent = exp ? `Зареєструвалось ${n} з ${exp}` : `Зареєструвалось: ${n}`;
+    }
+  }
+  renderPeople(d.players, info.drawn, false);
+}
+
+function renderGuest(){
+  hideAll(); renderMeta(S.info); show('authCard', true);
+}
+
+function applyAdmin(r){
+  S.admin=r; hideAll(); renderMeta(r.info); show('adminCard', true);
+  const c=r.info;
+  for(const [f,v] of [['cExpected',c.expected],['cBudget',c.budget],['cDate',c.date]]){ const el=$(f); if(!el.dataset.dirty) el.value = v ?? ''; }
+  $('drawNow').textContent = c.drawn ? 'Перезапустити жеребкування' : 'Провести жеребкування зараз';
+  renderPeople(r.players, c.drawn, true);
+}
+
+async function refreshUser(silent){
+  const r=await rpc('ss_state',{p_name:S.login.name,p_pin:S.login.pin});
+  if(r.error){
+    if(r.error==='net'){ if(!silent){ hideAll(); show('loading',true); msg('loadMsg', ERR.net, 'err'); } return; }
+    S.login=null; S.data=null; store.set(null); await route(); msg('lMsg', ERR[r.error], 'err'); setTab(false); return;
+  }
+  S.data=r; renderUser();
+}
+
+async function route(){
+  if(!configured){ hideAll(); show('setupCard',true); return; }
+  if(location.hash==='#admin'){
+    if(S.adminPass){ const r=await rpc('ss_admin',{p_pass:S.adminPass}); if(!r.error){ applyAdmin(r); return; } }
+    hideAll(); show('adminLogin', true); renderMeta(S.info); return;
+  }
+  if(S.login){ await refreshUser(false); return; }
+  const info=await rpc('ss_public');
+  if(info.error){ hideAll(); show('loading',true); msg('loadMsg', ERR.net, 'err'); return; }
+  S.info=info; renderGuest();
+}
+
+function setTab(reg){
+  $('tabReg').setAttribute('aria-selected', reg); $('tabLog').setAttribute('aria-selected', !reg);
+  show('regForm', reg); show('logForm', !reg);
+}
+$('tabReg').onclick=()=>setTab(true);
+$('tabLog').onclick=()=>setTab(false);
+
+$('regForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const name=$('rName').value.trim(), pin=$('rPin').value.trim();
+  if(!/^[0-9]{4,8}$/.test(pin)) return msg('rMsg', ERR.bad_pin, 'err');
+  $('rBtn').disabled=true; msg('rMsg','Реєструємо…');
+  const r=await rpc('ss_register',{p_name:name,p_pin:pin,p_wishes:$('rWish').value,p_avoid:$('rAvoid').value});
+  $('rBtn').disabled=false;
+  if(r.error) return msg('rMsg', ERR[r.error]||'Помилка', 'err');
+  msg('rMsg',''); $('regForm').reset();
+  S.login={name, pin}; store.set(S.login); S.data=r; renderUser(); scrollTo(0,0);
+});
+$('logForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const name=$('lName').value.trim(), pin=$('lPin').value.trim();
+  $('lBtn').disabled=true; msg('lMsg','Входимо…');
+  const r=await rpc('ss_state',{p_name:name,p_pin:pin});
+  $('lBtn').disabled=false;
+  if(r.error) return msg('lMsg', ERR[r.error]||'Помилка', 'err');
+  msg('lMsg',''); $('logForm').reset();
+  S.login={name, pin}; store.set(S.login); S.data=r; renderUser();
+});
+$('logout').onclick=()=>{ S.login=null; S.data=null; store.set(null); route(); };
+$('mEdit').onclick=()=>{ $('eWish').value=S.data.me.wishes; $('eAvoid').value=S.data.me.avoid; show('mineView',false); show('editForm',true); $('eWish').focus(); };
+$('eCancel').onclick=()=>{ show('editForm',false); show('mineView',true); };
+$('editForm').addEventListener('submit', async e=>{
+  e.preventDefault(); $('eBtn').disabled=true; msg('eMsg','Зберігаємо…');
+  const r=await rpc('ss_update',{p_name:S.login.name,p_pin:S.login.pin,p_wishes:$('eWish').value,p_avoid:$('eAvoid').value});
+  $('eBtn').disabled=false;
+  if(r.error) return msg('eMsg', ERR[r.error]||'Помилка', 'err');
+  msg('eMsg',''); show('editForm',false); show('mineView',true); S.data=r; renderUser();
+});
+
+// організатор
+$('aForm').addEventListener('submit', async e=>{
+  e.preventDefault(); msg('aMsg','Перевіряємо…');
+  const pass=$('aPass').value; const r=await rpc('ss_admin',{p_pass:pass});
+  if(r.error) return msg('aMsg', r.error==='bad_login' ? 'Невірний пароль.' : (ERR[r.error]||'Помилка'), 'err');
+  msg('aMsg',''); $('aPass').value=''; S.adminPass=pass; try{ sessionStorage.setItem('ss_admin', pass); }catch(e){} applyAdmin(r);
+});
+$('aBack').onclick=e=>{ e.preventDefault(); location.hash=''; };
+$('aExit').onclick=e=>{ e.preventDefault(); S.adminPass=null; try{ sessionStorage.removeItem('ss_admin'); }catch(e){} S.admin=null; location.hash=''; };
+for(const f of ['cExpected','cBudget','cDate']) $(f).addEventListener('input', e=>e.target.dataset.dirty='1');
+$('cfg').addEventListener('submit', async e=>{
+  e.preventDefault(); msg('cMsg','Зберігаємо…');
+  const v=$('cExpected').value.trim(), exp = v==='' ? null : parseInt(v,10);
+  const r=await rpc('ss_admin_config',{p_pass:S.adminPass,p_expected:exp,p_budget:$('cBudget').value,p_date:$('cDate').value});
+  if(r.error) return msg('cMsg', ERR[r.error]||'Помилка', 'err');
+  for(const f of ['cExpected','cBudget','cDate']) delete $(f).dataset.dirty;
+  msg('cMsg', r.info.drawn && !S.admin.info.drawn ? 'Збережено. Усі вже записані — пари розподілено!' : 'Збережено', 'ok'); applyAdmin(r);
+});
+$('drawNow').onclick=async()=>{
+  const b=$('drawNow');
+  if(S.admin.info.drawn && b.dataset.sure!=='1'){ b.dataset.sure='1'; b.textContent='Так, перемішати всі пари'; setTimeout(()=>{ b.dataset.sure=''; if(S.admin) b.textContent='Перезапустити жеребкування'; },5000); return; }
+  b.dataset.sure=''; b.disabled=true; msg('dMsg','Розподіляємо…');
+  const r=await rpc('ss_admin_draw',{p_pass:S.adminPass}); b.disabled=false;
+  if(r.error) return msg('dMsg', ERR[r.error]||'Помилка', 'err');
+  msg('dMsg','Готово! Кожен уже бачить свою людину.','ok'); applyAdmin(r);
+};
+
+addEventListener('hashchange', route);
+setInterval(()=>{ if(document.visibilityState==='visible' && S.login && location.hash!=='#admin' && $('editForm').classList.contains('hidden')) refreshUser(true); }, 30000);
+
+S.login=store.get();
+try{ S.adminPass=sessionStorage.getItem('ss_admin'); }catch(e){}
+route();
+}
+</script>
+</body>
+</html>
